@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>H&H Library Management System</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fadeIn {
+      animation: fadeIn 0.3s ease-out;
+    }
+    .tab.active {
+      display: block;
+    }
+    .tabBtn.active {
+      background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+      box-shadow: 0 4px 15px rgba(99, 102, 241, 0.4);
+    }
+    input:focus, button:focus {
+      outline: none;
+    }
+    .card-hover {
+      transition: all 0.3s ease;
+    }
+    .card-hover:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+    }
+  </style>
+</head>
+<body class="bg-gradient-to-br from-slate-950 via-slate-900 to-slate-950 text-slate-100 min-h-screen">
+  <div class="max-w-7xl mx-auto p-6 md:p-8">
+    <header class="flex flex-col gap-3 mb-8 animate-fadeIn">
+      <div class="flex items-center gap-3">
+        <div class="text-4xl">📚</div>
+        <h1 class="text-4xl md:text-5xl font-bold bg-gradient-to-r from-indigo-400 via-purple-400 to-pink-400 bg-clip-text text-transparent">
+          Library Management System
+        </h1>
+      </div>
+      <p class="text-slate-300 text-base md:text-lg ml-12">Welcome to the library management system! Have a great day! ✨</p>
+    </header>
+
+    <div class="flex flex-wrap gap-3 mb-8 animate-fadeIn">
+      <button class="tabBtn px-6 py-3 rounded-xl bg-slate-800/80 hover:bg-slate-700/80 backdrop-blur-sm border border-slate-700/50 transition-all duration-300 font-semibold shadow-lg hover:shadow-xl" data-tab="booksTab">
+        📖 Books
+      </button>
+      <button class="tabBtn px-6 py-3 rounded-xl bg-slate-800/80 hover:bg-slate-700/80 backdrop-blur-sm border border-slate-700/50 transition-all duration-300 font-semibold shadow-lg hover:shadow-xl" data-tab="studentsTab">
+        👥 Students
+      </button>
+      <button class="tabBtn px-6 py-3 rounded-xl bg-slate-800/80 hover:bg-slate-700/80 backdrop-blur-sm border border-slate-700/50 transition-all duration-300 font-semibold shadow-lg hover:shadow-xl" data-tab="loansTab">
+        🔄 Issue/Return
+      </button>
+    </div>
+
+    <section id="booksTab" class="tab space-y-6 animate-fadeIn">
+      <div class="grid md:grid-cols-2 gap-6">
+        <div class="bg-gradient-to-br from-slate-900/90 to-slate-800/90 rounded-2xl p-6 border border-slate-700/50 shadow-2xl card-hover backdrop-blur-sm">
+          <h2 class="font-bold text-xl mb-5 flex items-center gap-2 text-emerald-400">
+            <span>➕</span> Add Book
+          </h2>
+          <form id="bookForm" class="space-y-4">
+            <div>
+              <label class="text-sm text-slate-300 font-medium mb-1 block">Book ID</label>
+              <input id="bookId" class="w-full mt-1 p-3 rounded-lg bg-slate-950/80 border border-slate-700 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 transition-all text-slate-100" placeholder="e.g. B001" required />
+            </div>
+            <div>
+              <label class="text-sm text-slate-300 font-medium mb-1 block">Title</label>
+              <input id="bookTitle" class="w-full mt-1 p-3 rounded-lg bg-slate-950/80 border border-slate-700 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 transition-all text-slate-100" placeholder="e.g. Clean Code" required />
+            </div>
+            <div>
+              <label class="text-sm text-slate-300 font-medium mb-1 block">Author</label>
+              <input id="bookAuthor" class="w-full mt-1 p-3 rounded-lg bg-slate-950/80 border border-slate-700 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 transition-all text-slate-100" placeholder="e.g. Robert Martin" required />
+            </div>
+            <div>
+              <label class="text-sm text-slate-300 font-medium mb-1 block">Quantity</label>
+              <input id="bookQty" type="number" min="1" class="w-full mt-1 p-3 rounded-lg bg-slate-950/80 border border-slate-700 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 transition-all text-slate-100" value="1" required />
+            </div>
+            <div>
+              <label class="text-sm text-slate-300 font-medium mb-1 block">Tags (comma separated)</label>
+              <input id="bookTagsInput" class="w-full mt-1 p-3 rounded-lg bg-slate-950/80 border border-slate-700 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 transition-all text-slate-100" placeholder="e.g. programming, clean, practices" />
+            </div>
+            <button class="w-full py-3 rounded-lg bg-gradient-to-r from-emerald-600 to-emerald-500 hover:from-emerald-500 hover:to-emerald-400 font-semibold shadow-lg hover:shadow-emerald-500/50 transition-all duration-300 transform hover:scale-[1.02]">
+              ➕ Add Book
+            </button>
+          </form>
+        </div>
+
+        <div class="bg-gradient-to-br from-slate-900/90 to-slate-800/90 rounded-2xl p-6 border border-slate-700/50 shadow-2xl card-hover backdrop-blur-sm">
+          <h2 class="font-bold text-xl mb-5 flex items-center gap-2 text-sky-400">
+            <span>🔍</span> Search Book
+          </h2>
+          <div class="space-y-4">
+            <div>
+              <label class="text-sm text-slate-300 font-medium mb-1 block">Enter Book ID</label>
+              <input id="searchBookId" class="w-full mt-1 p-3 rounded-lg bg-slate-950/80 border border-slate-700 focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20 transition-all text-slate-100" placeholder="e.g. B001" />
+            </div>
+            <button id="searchBookBtn" class="w-full py-3 rounded-lg bg-gradient-to-r from-sky-600 to-sky-500 hover:from-sky-500 hover:to-sky-400 font-semibold shadow-lg hover:shadow-sky-500/50 transition-all duration-300 transform hover:scale-[1.02]">
+              🔍 Search
+            </button>
+            <div id="searchBookResult" class="text-sm text-slate-200 bg-slate-950/80 border border-slate-700 rounded-lg p-4 min-h-[80px] rounded-t-lg"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-gradient-to-br from-slate-900/90 to-slate-800/90 rounded-2xl p-6 border border-slate-700/50 shadow-2xl backdrop-blur-sm">
+        <h2 class="font-bold text-xl mb-5 flex items-center gap-2 text-purple-400">
+          <span>📋</span> Books List
+        </h2>
+        <div class="overflow-auto rounded-lg border border-slate-700/50">
+          <table class="w-full text-sm">
+            <thead class="bg-slate-800/50 text-slate-300">
+              <tr>
+                <th class="text-left py-3 px-4 font-semibold">ID</th>
+                <th class="text-left py-3 px-4 font-semibold">Title</th>
+                <th class="text-left py-3 px-4 font-semibold">Author</th>
+                <th class="text-left py-3 px-4 font-semibold">Total</th>
+                <th class="text-left py-3 px-4 font-semibold">Available</th>
+                <th class="text-left py-3 px-4 font-semibold">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="booksTbody" class="divide-y divide-slate-700/50"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="studentsTab" class="tab hidden space-y-6 animate-fadeIn">
+      <div class="grid md:grid-cols-2 gap-6">
+        <div class="bg-gradient-to-br from-slate-900/90 to-slate-800/90 rounded-2xl p-6 border border-slate-700/50 shadow-2xl card-hover backdrop-blur-sm">
+          <h2 class="font-bold text-xl mb-5 flex items-center gap-2 text-emerald-400">
+            <span>➕</span> Add Student
+          </h2>
+          <form id="studentForm" class="space-y-4">
+            <div>
+              <label class="text-sm text-slate-300 font-medium mb-1 block">Student ID</label>
+              <input id="studentId" class="w-full mt-1 p-3 rounded-lg bg-slate-950/80 border border-slate-700 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 transition-all text-slate-100" placeholder="e.g. S001" required />
+            </div>
+            <div>
+              <label class="text-sm text-slate-300 font-medium mb-1 block">Name</label>
+              <input id="studentName" class="w-full mt-1 p-3 rounded-lg bg-slate-950/80 border border-slate-700 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 transition-all text-slate-100" placeholder="e.g. Ali Khan" required />
+            </div>
+            <div>
+              <label class="text-sm text-slate-300 font-medium mb-1 block">Department</label>
+              <input id="studentDept" class="w-full mt-1 p-3 rounded-lg bg-slate-950/80 border border-slate-700 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 transition-all text-slate-100" placeholder="e.g. CS" required />
+            </div>
+            <button class="w-full py-3 rounded-lg bg-gradient-to-r from-emerald-600 to-emerald-500 hover:from-emerald-500 hover:to-emerald-400 font-semibold shadow-lg hover:shadow-emerald-500/50 transition-all duration-300 transform hover:scale-[1.02]">
+              ➕ Add Student
+            </button>
+          </form>
+        </div>
+
+        <div class="bg-gradient-to-br from-slate-900/90 to-slate-800/90 rounded-2xl p-6 border border-slate-700/50 shadow-2xl backdrop-blur-sm">
+          <h2 class="font-bold text-xl mb-5 flex items-center gap-2 text-purple-400">
+            <span>📋</span> Students List
+          </h2>
+          <div class="overflow-auto rounded-lg border border-slate-700/50">
+            <table class="w-full text-sm">
+              <thead class="bg-slate-800/50 text-slate-300">
+                <tr>
+                  <th class="text-left py-3 px-4 font-semibold">ID</th>
+                  <th class="text-left py-3 px-4 font-semibold">Name</th>
+                  <th class="text-left py-3 px-4 font-semibold">Department</th>
+                  <th class="text-left py-3 px-4 font-semibold">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="studentsTbody" class="divide-y divide-slate-700/50"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="loansTab" class="tab hidden space-y-6 animate-fadeIn">
+      <div class="grid md:grid-cols-2 gap-6">
+        <div class="bg-gradient-to-br from-slate-900/90 to-slate-800/90 rounded-2xl p-6 border border-slate-700/50 shadow-2xl card-hover backdrop-blur-sm">
+          <h2 class="font-bold text-xl mb-5 flex items-center gap-2 text-indigo-400">
+            <span>📤</span> Issue Book
+          </h2>
+          <form id="issueForm" class="space-y-4">
+            <div>
+              <label class="text-sm text-slate-300 font-medium mb-1 block">Book ID</label>
+              <input id="issueBookId" class="w-full mt-1 p-3 rounded-lg bg-slate-950/80 border border-slate-700 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 transition-all text-slate-100" placeholder="B001" required />
+            </div>
+            <div>
+              <label class="text-sm text-slate-300 font-medium mb-1 block">Student ID</label>
+              <input id="issueStudentId" class="w-full mt-1 p-3 rounded-lg bg-slate-950/80 border border-slate-700 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 transition-all text-slate-100" placeholder="S001" required />
+            </div>
+            <div>
+              <label class="text-sm text-slate-300 font-medium mb-1 block">Due Date (YYYY-MM-DD)</label>
+              <input id="issueDueDate" class="w-full mt-1 p-3 rounded-lg bg-slate-950/80 border border-slate-700 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 transition-all text-slate-100" placeholder="2026-01-10" />
+            </div>
+            <button class="w-full py-3 rounded-lg bg-gradient-to-r from-indigo-600 to-indigo-500 hover:from-indigo-500 hover:to-indigo-400 font-semibold shadow-lg hover:shadow-indigo-500/50 transition-all duration-300 transform hover:scale-[1.02]">
+              📤 Issue
+            </button>
+          </form>
+        </div>
+
+        <div class="bg-gradient-to-br from-slate-900/90 to-slate-800/90 rounded-2xl p-6 border border-slate-700/50 shadow-2xl card-hover backdrop-blur-sm">
+          <h2 class="font-bold text-xl mb-5 flex items-center gap-2 text-rose-400">
+            <span>📥</span> Return Book
+          </h2>
+          <div class="space-y-4">
+            <div>
+              <label class="text-sm text-slate-300 font-medium mb-1 block">Loan ID</label>
+              <input id="returnLoanId" class="w-full mt-1 p-3 rounded-lg bg-slate-950/80 border border-slate-700 focus:border-rose-500 focus:ring-2 focus:ring-rose-500/20 transition-all text-slate-100" placeholder="e.g. L001" />
+            </div>
+            <button id="returnBtn" class="w-full py-3 rounded-lg bg-gradient-to-r from-rose-600 to-rose-500 hover:from-rose-500 hover:to-rose-400 font-semibold shadow-lg hover:shadow-rose-500/50 transition-all duration-300 transform hover:scale-[1.02]">
+              📥 Return
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-gradient-to-br from-slate-900/90 to-slate-800/90 rounded-2xl p-6 border border-slate-700/50 shadow-2xl backdrop-blur-sm">
+        <h2 class="font-bold text-xl mb-5 flex items-center gap-2 text-purple-400">
+          <span>📋</span> Loans List
+        </h2>
+        <div class="overflow-auto rounded-lg border border-slate-700/50">
+          <table class="w-full text-sm">
+            <thead class="bg-slate-800/50 text-slate-300">
+              <tr>
+                <th class="text-left py-3 px-4 font-semibold">Loan ID</th>
+                <th class="text-left py-3 px-4 font-semibold">Book ID</th>
+                <th class="text-left py-3 px-4 font-semibold">Student ID</th>
+                <th class="text-left py-3 px-4 font-semibold">Issue</th>
+                <th class="text-left py-3 px-4 font-semibold">Due</th>
+                <th class="text-left py-3 px-4 font-semibold">Returned</th>
+              </tr>
+            </thead>
+            <tbody id="loansTbody" class="divide-y divide-slate-700/50"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
